@@ -198,8 +198,7 @@ def parse_answer_key_for_topic(pdf_bytes: bytes, topic: str) -> dict:
 
 
 def split_into_question_blocks(page_texts: list) -> list:
-    full_text = "
-".join(page_texts)
+    full_text = "\n".join(page_texts)
     # Sayfa numarası ve üst/alt bilgi satırlarını temizle
     cleaned = []
     for ln in full_text.splitlines():
@@ -207,11 +206,11 @@ def split_into_question_blocks(page_texts: list) -> list:
         if not s or re.fullmatch(r"\d+(\s*PB)?", s):
             continue
         cleaned.append(s)
-    joined = "
-".join(cleaned)
+    joined = "\n".join(cleaned)
     parts = re.split(r"(?m)(?=^\d{1,2}\.\s+)", joined)
     blocks = [p.strip() for p in parts if re.match(r"^\d{1,2}\.\s+", p.strip())]
     return blocks
+
 
 
 def build_topic_docx(pdf_bytes: bytes, topic: str, page_indices: list) -> bytes:
